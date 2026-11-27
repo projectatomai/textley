@@ -5,7 +5,7 @@
   "version": "1.0.1",
   "description": "Work with open Textley tabs and folder vaults on your Mac.",
   "long_description": "Connect Claude chat to Textley. Keep Textley open with MCP enabled. The app controls read-only and read-and-write access to open documents and selected vaults. Connected agents may send retrieved text to their AI provider.",
-  "author": { "name": "Protomota, LLC", "url": "https://textley.ai" },
+  "author": { "name": "Project ATOM", "url": "https://textley.ai" },
   "homepage": "https://textley.ai",
   "support": "https://textley.ai/mcp",
   "privacy_policies": ["https://textley.ai/privacy#mcp"],

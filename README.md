@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://textley.ai/download/"><strong>Download for Mac</strong></a> · <a href="https://textley.ai/">textley.ai</a> · <a href="#build-and-run">Build it yourself</a> · <a href="LICENSE">MIT license</a></p>
 
-<p align="center"><sub>Free · Apple silicon · macOS 14 or later · Signed by Protomota and notarized by Apple</sub></p>
+<p align="center"><sub>Free · Apple silicon · macOS 14 or later · Developer ID signed and notarized by Apple</sub></p>
 
 ---
 
@@ -48,7 +48,7 @@ open build/Textley.app
 
 ## Release
 
-Protomota's direct-download release is a Developer ID–signed app with Sparkle in a branded, notarized drag-to-Applications disk image.
+Our direct-download release is a Developer ID–signed app with Sparkle in a branded, notarized drag-to-Applications disk image.
 
 ```sh
 python3 -m venv .venv-dmg && .venv-dmg/bin/pip install -r Packaging/macOS/requirements.txt
@@ -80,10 +80,10 @@ Textley is free, and its source is open under the [MIT license](LICENSE). Use it
 ---
 
 <p align="center">
-  <a href="https://protomota.com"><img src="docs/readme/protomota-logo.png" width="40" height="40" alt="Protomota"></a>
+  <a href="https://projectatom.ai/"><img src="docs/readme/atom-credit.png" width="92" height="40" alt="Project ATOM"></a>
 </p>
 
-<p align="center"><strong>Made by <a href="https://protomota.com">Protomota</a>.</strong> Free apps, open source under MIT.</p>
+<p align="center"><strong>A <a href="https://projectatom.ai/">Project ATOM</a> project.</strong> Free apps, open source under MIT.</p>
 
 <p align="center">
   <a href="https://opentalon.ai">OpenTalon</a> ·
@@ -97,4 +97,4 @@ Textley is free, and its source is open under the [MIT license](LICENSE). Use it
   <a href="https://bucksley.ai">Bucksley</a>
 </p>
 
-<p align="center"><a href="https://lab.protomota.com">Join the Lab</a> · <a href="https://newsletter.protomota.com">Newsletter</a> · <a href="https://protomota.com/open-source">Open source at Protomota</a></p>
+<p align="center"><a href="https://projectatom.ai/apps">All our apps</a> · <a href="https://projectatom.ai/">Project ATOM</a></p>

@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Settings block that installs Textley's agent skill beside the MCP connection steps.
-/// Shared Protomota layout; sandboxed apps ask once for each agent folder, Textley never needs to.
+/// Shared layout; sandboxed apps ask once for each agent folder, Textley never needs to.
 struct AgentSkillSection: View {
     private let installer = AgentSkillInstaller(app: "Textley", skillID: "textley-mcp")
     @State private var statuses: [AgentSkillInstaller.Status] = []

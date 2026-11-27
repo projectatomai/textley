@@ -81,11 +81,11 @@ struct SupportView: View {
                 }
                 .background(SupportShareAnchor(view: shareAnchor))
                 Button { visit(.support, TextleyEngagement.ticketsURL) } label: {
-                    row("Open a Support Ticket", detail: "Personal help from a real person",
+                    row("Get Help", detail: "Ask through the feedback form. We read every note",
                         symbol: "headphones", action: .support)
                 }
-                Button { visit(.apps, TextleyEngagement.protomotaAppsURL) } label: {
-                    row("More Free Apps by Protomota", detail: "Explore more free apps from our studio",
+                Button { visit(.apps, TextleyEngagement.atomAppsURL) } label: {
+                    row("More Free Apps from Project ATOM", detail: "Every one is a Project ATOM project",
                         symbol: "square.grid.2x2", action: .apps)
                 }
             }

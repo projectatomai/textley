@@ -19,9 +19,9 @@ final class TextleyEngagement {
     static let idleDelay: Duration = .seconds(11)
 
     static let website = URL(string: "https://textley.ai/")!
-    static let feedbackURL = URL(string: "https://protomota.com/apps?app=textley#feedback")!
-    static let ticketsURL = URL(string: "https://protomota.com/support?app=textley")!
-    static let protomotaAppsURL = URL(string: "https://protomota.com/apps")!
+    static let feedbackURL = URL(string: "https://projectatom.ai/apps?app=textley#feedback")!
+    static let ticketsURL = URL(string: "https://projectatom.ai/apps?app=textley#feedback")!
+    static let atomAppsURL = URL(string: "https://projectatom.ai/apps")!
 
     /// The four actions on the support card. Each keeps a saved checkmark once opened.
     enum Action: String, CaseIterable { case feedback, share, support, apps }

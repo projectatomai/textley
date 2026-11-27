@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Settings › Support: the standard Protomota rating and support rows plus the app version.
+/// Settings › Support: the standard rating and support rows plus the app version.
 struct SupportSettingsView: View {
     let engagement: TextleyEngagement
     let showSupport: () -> Void
@@ -40,20 +40,20 @@ struct SupportSettingsView: View {
                     engagement.recordClick(.support)
                     NSWorkspace.shared.open(TextleyEngagement.ticketsURL)
                 } label: {
-                    row("Technical Support", detail: "Personal help from a real person",
+                    row("Technical Support", detail: "We read every note",
                         symbol: "headphones", clicked: engagement.hasClicked(.support))
                 }
                 .accessibilityIdentifier("settingsTechnicalSupport")
                 Button {
                     engagement.recordClick(.apps)
-                    NSWorkspace.shared.open(TextleyEngagement.protomotaAppsURL)
+                    NSWorkspace.shared.open(TextleyEngagement.atomAppsURL)
                 } label: {
-                    row("More Free Apps by Protomota", detail: "Explore more free apps from our studio",
+                    row("More Free Apps from Project ATOM", detail: "Every one is a Project ATOM project",
                         symbol: "square.grid.2x2", clicked: engagement.hasClicked(.apps))
                 }
-                .accessibilityIdentifier("settingsProtomotaApps")
+                .accessibilityIdentifier("settingsAtomApps")
                 Button(action: showSupport) {
-                    row("More Information & Support", detail: "Ratings, support tickets and saved checkmarks",
+                    row("More Information & Support", detail: "Ratings, help and saved checkmarks",
                         symbol: "info.circle", indicator: "chevron.right")
                 }
                 .accessibilityIdentifier("settingsSupportTextleyCard")
