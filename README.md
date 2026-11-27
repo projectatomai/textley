@@ -2,9 +2,9 @@
 
 <h1 align="center">Textley</h1>
 
-<p align="center"><strong>A native Mac editor for code, text and Markdown.</strong><br>Free, with no account, and open source under MIT.</p>
+<p align="center"><strong>A native Mac editor for code, text and Markdown.</strong><br>Free, with no account, and open source and public domain (Unlicense).</p>
 
-<p align="center"><a href="https://textley.ai/download/"><strong>Download for Mac</strong></a> · <a href="https://textley.ai/">textley.ai</a> · <a href="#build-and-run">Build it yourself</a> · <a href="LICENSE">MIT license</a></p>
+<p align="center"><a href="https://textley.ai/download/"><strong>Download for Mac</strong></a> · <a href="https://textley.ai/">textley.ai</a> · <a href="#build-and-run">Build it yourself</a> · <a href="LICENSE">public domain (Unlicense)</a></p>
 
 <p align="center"><sub>Free · Apple silicon · macOS 14 or later · Developer ID signed and notarized by Apple</sub></p>
 
@@ -73,9 +73,9 @@ To publish, serve the stapled DMG under `https://textley.ai/downloads/` and the 
 
 [Product requirements](PRD.md) · [Support](https://textley.ai/support/) · [Privacy](https://textley.ai/privacy/)
 
-## Open source under MIT
+## Open source, public domain (Unlicense)
 
-Textley is free, and its source is open under the [MIT license](LICENSE). Use it, change it, ship it, sell it. Third-party components, including Sparkle and the Swift MCP SDK, keep their own licenses.
+Textley is free, and its source is open under the [public domain (Unlicense)](LICENSE). Use it, change it, ship it, sell it. Third-party components, including Sparkle and the Swift MCP SDK, keep their own licenses.
 
 ---
 
@@ -83,7 +83,7 @@ Textley is free, and its source is open under the [MIT license](LICENSE). Use it
   <a href="https://projectatom.ai/"><img src="docs/readme/atom-credit.png" width="92" height="40" alt="Project ATOM"></a>
 </p>
 
-<p align="center"><strong>A <a href="https://projectatom.ai/">Project ATOM</a> project.</strong> Free apps, open source under MIT.</p>
+<p align="center"><strong>A <a href="https://projectatom.ai/">Project ATOM</a> project.</strong> Free apps, open source and public domain (Unlicense).</p>
 
 <p align="center">
   <a href="https://opentalon.ai">OpenTalon</a> ·
