@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Settings › Support: the standard rating and support rows plus the app version.
+/// Settings › Support: the support rows plus the app version. Textley is not on the App Store, so there is no rating row.
 struct SupportSettingsView: View {
     let engagement: TextleyEngagement
     let showSupport: () -> Void
@@ -29,19 +29,11 @@ struct SupportSettingsView: View {
                 }
                 .accessibilityIdentifier("settingsSupportTextleyShare")
                 Button {
-                    engagement.recordReviewClick()
-                    NSWorkspace.shared.open(TextleyEngagement.feedbackURL)
-                } label: {
-                    row("Share Your Experience", detail: "Tell us how Textley works for you", symbol: "star",
-                        clicked: engagement.reviewClicked)
-                }
-                .accessibilityIdentifier("settingsRateTextley")
-                Button {
                     engagement.recordClick(.support)
                     NSWorkspace.shared.open(TextleyEngagement.ticketsURL)
                 } label: {
-                    row("Technical Support", detail: "We read every note",
-                        symbol: "headphones", clicked: engagement.hasClicked(.support))
+                    row("Get support", detail: "Questions, bugs and feedback. We read every note",
+                        symbol: "questionmark.bubble", clicked: engagement.hasClicked(.support))
                 }
                 .accessibilityIdentifier("settingsTechnicalSupport")
                 Button {
@@ -53,7 +45,7 @@ struct SupportSettingsView: View {
                 }
                 .accessibilityIdentifier("settingsAtomApps")
                 Button(action: showSupport) {
-                    row("More Information & Support", detail: "Ratings, help and saved checkmarks",
+                    row("More Information & Support", detail: "Feedback, help and saved checkmarks",
                         symbol: "info.circle", indicator: "chevron.right")
                 }
                 .accessibilityIdentifier("settingsSupportTextleyCard")

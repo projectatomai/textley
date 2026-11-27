@@ -12,6 +12,7 @@
     <key>CFBundleVersion</key><string>18</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
+    <key>NSHumanReadableCopyright</key><string>A Project ATOM project</string>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>

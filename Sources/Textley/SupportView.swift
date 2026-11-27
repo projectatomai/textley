@@ -46,7 +46,7 @@ struct SupportView: View {
                 .frame(width: 64, height: 64)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 7) {
-                Text(isAutomatic ? "YOUR DOCUMENT, SAVED" : "RATINGS & SUPPORT")
+                Text(isAutomatic ? "YOUR DOCUMENT, SAVED" : "SUPPORT")
                     .font(.system(size: 12, weight: .bold))
                     .tracking(1.4)
                     .foregroundStyle(.secondary)
@@ -81,7 +81,7 @@ struct SupportView: View {
                 }
                 .background(SupportShareAnchor(view: shareAnchor))
                 Button { visit(.support, TextleyEngagement.ticketsURL) } label: {
-                    row("Get Help", detail: "Ask through the feedback form. We read every note",
+                    row("Get support", detail: "Questions, bugs and feedback. We read every note",
                         symbol: "headphones", action: .support)
                 }
                 Button { visit(.apps, TextleyEngagement.atomAppsURL) } label: {
