@@ -61,7 +61,6 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         }
         NSApp.activate(ignoringOtherApps: true)
         Task { await mcp.attach(store: self) }
-        startSupportReminders()
         #if DEBUG
         openProofSurface()
         #endif
@@ -398,7 +397,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
 
     func documentSaved(in controller: EditorWindow) {
         engagement.recordSuccessfulSave()
-        scheduleSupportReminder()
+        // No automatic support card (Brad 2026-11-27): it lives in Settings only.
     }
 
     func startSupportReminders() {
