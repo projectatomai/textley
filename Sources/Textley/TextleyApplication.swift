@@ -53,7 +53,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if windows.isEmpty { newTab() }
+        if windows.isEmpty { _ = try? makeNewTab(isLaunchStarter: true) }
         if let controller = windows.first {
             for path in defaults.stringArray(forKey: "vaultPaths") ?? [] {
                 controller.addVault(URL(fileURLWithPath: path, isDirectory: true))
@@ -100,8 +100,8 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
 
     @objc func newTab() { _ = try? makeNewTab() }
 
-    func makeNewTab() throws -> EditorDocument {
-        let document = try EditorDocument()
+    func makeNewTab(isLaunchStarter: Bool = false) throws -> EditorDocument {
+        let document = try EditorDocument(isLaunchStarter: isLaunchStarter)
         if let activeWindow {
             activeWindow.documents.add(document)
             activeWindow.showWindow(nil)

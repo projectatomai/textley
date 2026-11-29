@@ -138,6 +138,17 @@ struct WorkspaceView: View {
                     EditorSurface(document: document, preferences: preferences.editor)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
+                if document.showsStarterHint {
+                    Divider()
+                    Text("Type to start.  ⌘S to save  ·  ⌘O to open a file")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Type to start. Command S to save, or Command O to open a file.")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(.bar)
+                }
                 Divider()
                 statusBar(document)
             }

@@ -5,6 +5,7 @@ import TextleyCore
 @MainActor @Observable
 final class EditorDocument: NSObject, Identifiable, NSTextViewDelegate, @preconcurrency NSTextStorageDelegate {
     let id = UUID()
+    private let isLaunchStarter: Bool
     private(set) var url: URL?
     private(set) var format: TextFileFormat
     private(set) var isDirty = false
@@ -44,7 +45,12 @@ final class EditorDocument: NSObject, Identifiable, NSTextViewDelegate, @preconc
     var isShowingMarkdownPreview: Bool { showsPreview && language == .markdown }
     var text: String { editor.string }
 
-    init(url: URL? = nil, data: Data? = nil) throws {
+    var showsStarterHint: Bool {
+        isLaunchStarter && url == nil && !isDirty && change == 0 && text.isEmpty && !showsFind
+    }
+
+    init(url: URL? = nil, data: Data? = nil, isLaunchStarter: Bool = false) throws {
+        self.isLaunchStarter = isLaunchStarter
         let decoded = try data.map(TextFileFormat.decode)
         self.url = url
         let initialFormat = decoded?.format ?? TextFileFormat()

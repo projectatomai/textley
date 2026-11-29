@@ -6,6 +6,60 @@ import XCTest
 
 final class AppTests: XCTestCase {
     @MainActor
+    func testStarterHintLeavesEditorEmptyAndDisappearsAfterTypingOrSaving() throws {
+        _ = NSApplication.shared
+        let folder = try fixtureDirectory()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let typed = try EditorDocument(isLaunchStarter: true)
+        XCTAssertTrue(typed.showsStarterHint)
+        XCTAssertEqual(typed.text, "")
+        XCTAssertFalse(typed.isDirty)
+
+        typed.editor.insertText("Hello", replacementRange: NSRange(location: 0, length: 0))
+        XCTAssertEqual(typed.text, "Hello")
+        XCTAssertFalse(typed.showsStarterHint)
+        typed.editor.insertText("", replacementRange: NSRange(location: 0, length: 5))
+        XCTAssertEqual(typed.text, "")
+        XCTAssertFalse(typed.showsStarterHint, "Clearing the editor must not bring the hint back.")
+
+        let blank = try EditorDocument(isLaunchStarter: true)
+        let url = folder.appendingPathComponent("blank.txt")
+        try blank.save(to: url)
+        XCTAssertEqual(try Data(contentsOf: url), Data())
+        XCTAssertFalse(blank.showsStarterHint)
+        XCTAssertFalse(try EditorDocument(url: url, data: Data()).showsStarterHint)
+        XCTAssertFalse(try EditorDocument().showsStarterHint, "New tabs should not repeat the onboarding hint.")
+    }
+
+    @MainActor
+    func testStarterTabKeepsEditorFocusAndOpeningAFileReplacesIt() async throws {
+        _ = NSApplication.shared
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "TextleyStarterTest-\(UUID())"))
+        let app = TextleyApplication(defaults: defaults)
+        let starter = try app.makeNewTab(isLaunchStarter: true)
+        let controller = try XCTUnwrap(app.activeWindow)
+        defer {
+            controller.window?.orderOut(nil)
+            app.removeWindow(controller)
+        }
+
+        try await waitFor { controller.window?.firstResponder === starter.editor }
+        XCTAssertTrue(starter.showsStarterHint)
+
+        let folder = try fixtureDirectory()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("existing.txt")
+        try Data("Existing file".utf8).write(to: url)
+        app.openFiles([url], in: controller)
+        let opened = try XCTUnwrap(controller.documents.active)
+        XCTAssertEqual(controller.documents.tabs.count, 1)
+        XCTAssertFalse(opened === starter)
+        XCTAssertEqual(opened.text, "Existing file")
+        XCTAssertFalse(opened.showsStarterHint)
+        try await waitFor { controller.window?.firstResponder === opened.editor }
+    }
+
+    @MainActor
     func testLargeTextOpensAndEdits() async throws {
         guard ProcessInfo.processInfo.environment["TEXTLEY_CHECK_LARGE_FILES"] == "1" else {
             throw XCTSkip("Large-file timing is an opt-in check.")
