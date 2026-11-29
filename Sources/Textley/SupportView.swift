@@ -84,6 +84,9 @@ struct SupportView: View {
                     row("Get support", detail: "Questions, bugs and feedback. We read every note",
                         symbol: "headphones", action: .support)
                 }
+                Link(destination: TextleyEngagement.volunteerURL) {
+                    Label("Help build Project ATOM", systemImage: "hands.sparkles")
+                }
                 Button { visit(.apps, TextleyEngagement.atomAppsURL) } label: {
                     row("More Free Apps from Project ATOM", detail: "Every one is a Project ATOM project",
                         symbol: "square.grid.2x2", action: .apps)

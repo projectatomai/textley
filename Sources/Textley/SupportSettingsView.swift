@@ -44,6 +44,9 @@ struct SupportSettingsView: View {
                         symbol: "square.grid.2x2", clicked: engagement.hasClicked(.apps))
                 }
                 .accessibilityIdentifier("settingsAtomApps")
+                Link(destination: TextleyEngagement.volunteerURL) {
+                    Label("Help build Project ATOM", systemImage: "hands.sparkles")
+                }
                 Button(action: showSupport) {
                     row("More Information & Support", detail: "Feedback, help and saved checkmarks",
                         symbol: "info.circle", indicator: "chevron.right")

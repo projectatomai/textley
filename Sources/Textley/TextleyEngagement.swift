@@ -21,6 +21,7 @@ final class TextleyEngagement {
     static let website = URL(string: "https://textley.ai/")!
     static let feedbackURL = URL(string: "https://projectatom.ai/apps?app=textley#feedback")!
     static let ticketsURL = URL(string: "https://projectatom.ai/apps?app=textley#feedback")!
+    static let volunteerURL = URL(string: "https://jobley.ai/volunteer/")!
     static let atomAppsURL = URL(string: "https://projectatom.ai/apps")!
 
     /// The four actions on the support card. Each keeps a saved checkmark once opened.
