@@ -16,6 +16,8 @@ Textley is free for Apple silicon Macs running macOS 14 or later. There's no acc
 
 ![The Textley editor with a folder sidebar, open tabs, and syntax-colored code](docs/screenshots/editor.png)
 
+Want to help build, test, or document the app? Read the [contribution guide](CONTRIBUTING.md).
+
 ## What it does
 
 - **Folders and tabs.** Open several folders as roots in the left sidebar. Files open as vertical tabs, each with its own edits, undo history, selection, and scroll position. Move a tab into its own window to see two files side by side. Textley watches the folders and keeps the tree current.
