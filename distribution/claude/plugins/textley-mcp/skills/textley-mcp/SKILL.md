@@ -9,7 +9,7 @@ description: Connect Claude Code or Codex to Textley on Mac. Use when Textley to
 
 Start with `list_vaults` or `list_tabs`. If the tools are missing or cannot connect, check that [Textley 1.0.3 or later](https://textley.ai/download/) is running on the same Mac as the agent. In **Textley → Settings → Integrations**, turn on **Enable MCP access** and click **Test Connection**. Choose **Read only** to browse and read, or **Read & write** for changes the user requests.
 
-- **Claude Code:** The marketplace plugin includes this skill and a local connection. With Textley in Applications, run `claude plugin marketplace add protomota/mcp` once, then `claude plugin install protomota-textley-mcp@protomota-mcp`. Start a new local session. For a project connection, choose **Claude Code → Save Project Connection…** in Textley and open that folder in Claude Code.
+- **Claude Code:** The marketplace plugin includes this skill and a local connection. With Textley in Applications, run `claude plugin marketplace add projectatomai/mcp` once, then `claude plugin install protomota-textley-mcp@protomota-mcp`. Start a new local session. For a project connection, choose **Claude Code → Save Project Connection…** in Textley and open that folder in Claude Code.
 - **Codex:** Add a server named `textley` under **Settings → MCP servers → Add server → STDIO**. Copy the Command and Argument from Textley into separate fields. For a standard Applications install, run `codex mcp add textley -- /Applications/Textley.app/Contents/MacOS/Textley --mcp-stdio`. Start a new local session.
 - **Claude chat:** Export `Textley.mcpb` from Textley’s **Claude chat** integration and follow the [extension setup](https://textley.ai/mcp/#claude-chat).
 

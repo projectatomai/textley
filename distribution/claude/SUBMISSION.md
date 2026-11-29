@@ -2,10 +2,10 @@
 
 - Portal: [Anthropic developer portal](https://claude.ai/directory/manage)
 - Submission type: **Plugin bundle**
-- Repository: [protomota/mcp](https://github.com/protomota/mcp)
+- Repository: [projectatomai/mcp](https://github.com/projectatomai/mcp)
 - Plugin path: `plugins/textley-mcp`
 - Tracked branch: `main`
-- Validated plugin version: `0.1.1` at [b09f95d](https://github.com/protomota/mcp/commit/b09f95d392a99ad6888e7a46e69ec8f638d144c9)
+- Validated plugin version: `0.1.1` at [b09f95d](https://github.com/projectatomai/mcp/commit/b09f95d392a99ad6888e7a46e69ec8f638d144c9)
 - Listing: **Textley MCP**
 - Product: [textley.ai](https://textley.ai)
 - Setup: [textley.ai/mcp](https://textley.ai/mcp/)
@@ -34,4 +34,4 @@ Textley can read user-selected local vaults and open files, which may contain pe
 
 Submitted TEXTLEY MCP `0.1.1` for Claude Code on November 11, 2026, from `main` at `b09f95d`. The portal showed **Scanning** and flagged the launcher script and MCP server command for policy review. Scheduled checks are enabled and auto-publish is off. [View the submission](https://claude.ai/directory/manage/plugins/f2ba56e0-f814-427f-83e4-365ff45b0d2e)
 
-Pushed the Textley MCP rename as `0.1.2` to the tracked `main` branch at [32e11e0](https://github.com/protomota/mcp/commit/32e11e0e5d09b2ebf5510e0f3d73854b2893fabe). Claude Code plugin and marketplace validation passed. The directory scan result for this commit is pending verification.
+Pushed the Textley MCP rename as `0.1.2` to the tracked `main` branch at [32e11e0](https://github.com/projectatomai/mcp/commit/32e11e0e5d09b2ebf5510e0f3d73854b2893fabe). Claude Code plugin and marketplace validation passed. The directory scan result for this commit is pending verification.

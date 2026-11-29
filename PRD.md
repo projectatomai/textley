@@ -46,7 +46,7 @@ Verify MCP is off on a clean install. Connect local clients, list tools, read an
 
 ## Website and distribution
 
-Publish the product site at [textley.ai](https://textley.ai) using the Jotley site as the reference and a screenshot of the running app. Include download, support, privacy, and client setup. Put the Claude Code launcher in the shared Protomota MCP repository and submit it for Claude review.
+Publish the product site at [textley.ai](https://textley.ai) using the Jotley site as the reference and a screenshot of the running app. Include download, support, privacy, and client setup. Put the Claude Code launcher in the shared Project ATOM MCP repository and submit it for Claude review.
 
 ## BBEdit reference
 
