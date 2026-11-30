@@ -55,7 +55,7 @@ final class EditorWindow: NSWindowController, NSWindowDelegate {
             backing: .buffered, defer: false
         )
         super.init(window: window)
-        window.title = "Textley"
+        window.title = "Text Editor"
         window.minSize = NSSize(width: 590, height: 350)
         window.tabbingMode = .disallowed
         window.isReleasedWhenClosed = false
@@ -72,7 +72,7 @@ final class EditorWindow: NSWindowController, NSWindowDelegate {
 
     func syncWindow() {
         let document = documents.active
-        window?.title = document?.title ?? "Textley"
+        window?.title = document?.title ?? "Text Editor"
         window?.representedURL = document?.url
         window?.isDocumentEdited = document?.isDirty ?? false
     }

@@ -20,7 +20,7 @@ enum TextleyMCPDesktopSetup {
             case .invalidConfiguration: return "The existing .mcp.json is not a valid MCP configuration. It was left unchanged."
             case .unsafeFile: return "Choose a project with a regular .mcp.json file, rather than a link or directory."
             case .changedFile: return "The project configuration changed during setup. Try saving again."
-            case .missingResources: return "The Claude extension is missing from this Textley build."
+            case .missingResources: return "The Claude extension is missing from this Text Editor build."
             case .exportFailed: return "The Claude extension could not be saved. Choose another location and try again."
             }
         }
@@ -49,7 +49,7 @@ enum TextleyMCPDesktopSetup {
     static func saveProject(configuration: String) throws -> String? {
         let panel = NSOpenPanel()
         panel.title = "Choose your Claude Code project"
-        panel.message = "Textley will add its bundled connection to .mcp.json in this folder. Other servers are preserved. No Textley access token is saved in this file."
+        panel.message = "Text Editor will add its bundled connection to .mcp.json in this folder. Other servers are preserved. No access token is saved in this file."
         panel.prompt = "Save connection"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
@@ -62,9 +62,9 @@ enum TextleyMCPDesktopSetup {
         let merged = try mergedProjectConfiguration(existing: existing, connection: Data(configuration.utf8))
         if merged.replacesConnection {
             let alert = NSAlert()
-            alert.messageText = "Replace this project’s Textley connection?"
+            alert.messageText = "Replace this project’s Text Editor connection?"
             alert.informativeText = "This updates only the textley entry to use this copy of Textley. Other MCP servers and project settings are preserved."
-            alert.addButton(withTitle: "Replace Textley connection")
+            alert.addButton(withTitle: "Replace Text Editor connection")
             alert.addButton(withTitle: "Cancel")
             guard alert.runModal() == .alertFirstButtonReturn else { return nil }
         }
@@ -79,7 +79,7 @@ enum TextleyMCPDesktopSetup {
         } else {
             try FileManager.default.moveItem(at: temporary, to: file)
         }
-        return "Connection saved for \(folder.lastPathComponent). Open that folder in Claude’s Code tab and start a new local session. Keep this copy of Textley in its current location."
+        return "Connection saved for \(folder.lastPathComponent). Open that folder in Claude’s Code tab and start a new local session. Keep this copy of Text Editor in its current location."
     }
 
     private static func readConfiguration(_ file: URL) throws -> Data? {
@@ -96,7 +96,7 @@ enum TextleyMCPDesktopSetup {
         panel.title = "Save Claude chat extension"
         panel.nameFieldStringValue = "Textley.mcpb"
         panel.allowedContentTypes = [UTType(filenameExtension: "mcpb") ?? .data]
-        panel.message = "Install this file in Claude’s local extensions, then paste the access token from Textley. The extension file contains no access token."
+        panel.message = "Install this file in Claude’s local extensions, then paste the access token from Text Editor. The extension file contains no access token."
         guard panel.runModal() == .OK, let destination = panel.url else { return nil }
         let staging = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
@@ -124,7 +124,7 @@ enum TextleyMCPDesktopSetup {
         guard process.terminationStatus == 0 else { throw SetupError.exportFailed }
         try Data(contentsOf: archive).write(to: destination, options: .atomic)
         NSWorkspace.shared.activateFileViewerSelecting([destination])
-        return "Textley.mcpb saved. Install it in Claude’s Extensions settings, then paste your Textley access token."
+        return "Extension saved. Install it in Claude’s Extensions settings, then paste your Text Editor access token."
     }
 
     static func openClient(_ bundleID: String) -> Bool {

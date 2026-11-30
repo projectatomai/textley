@@ -76,7 +76,7 @@ struct SupportView: View {
                         symbol: "bubble.left.and.bubble.right", action: .feedback)
                 }
                 Button(action: share) {
-                    row("Share Textley", detail: "Help others discover a fast, native Mac editor",
+                    row("Share Text Editor", detail: "Help others discover a fast, native Mac editor",
                         symbol: "square.and.arrow.up", action: .share)
                 }
                 .background(SupportShareAnchor(view: shareAnchor))

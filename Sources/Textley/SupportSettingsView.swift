@@ -16,15 +16,15 @@ struct SupportSettingsView: View {
                         .frame(width: 48, height: 48)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Textley").font(.system(size: 17, weight: .semibold, design: .serif))
+                        Text("Text Editor").font(.system(size: 17, weight: .semibold, design: .serif))
                         Text(versionText).foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
                 .padding(.vertical, 4)
             }
-            Section("Support Textley") {
+            Section("Support Text Editor") {
                 Button(action: showSupport) {
-                    row("Share or send feedback", detail: "Ways to help Textley grow",
+                    row("Share or send feedback", detail: "Ways to help Text Editor grow",
                         symbol: "heart", indicator: "chevron.right")
                 }
                 .accessibilityIdentifier("settingsSupportTextleyShare")

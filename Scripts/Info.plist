@@ -3,8 +3,8 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key><string>com.protomota.textley</string>
-    <key>CFBundleName</key><string>Textley</string>
-    <key>CFBundleDisplayName</key><string>Textley</string>
+    <key>CFBundleName</key><string>Text Editor</string>
+    <key>CFBundleDisplayName</key><string>Text Editor</string>
     <key>CFBundleExecutable</key><string>Textley</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>

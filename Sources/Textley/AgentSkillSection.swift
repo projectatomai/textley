@@ -15,7 +15,7 @@ struct AgentSkillSection: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Agent skill").font(.headline)
-                Text("Teaches your agent Textley’s tools and when to use them.")
+                Text("Teaches your agent Text Editor’s tools and when to use them.")
                     .font(.callout).foregroundStyle(.secondary)
             }
             if installer == nil {
@@ -72,7 +72,7 @@ struct AgentSkillSection: View {
             ProgressView().controlSize(.small).accessibilityLabel("Installing")
         } else if let installer, !installer.hasAccess(status.agent) {
             Button("Install…") { install(status.agent) }
-                .accessibilityLabel("Install the Textley skill for \(status.agent.title)")
+                .accessibilityLabel("Install the Text Editor skill for \(status.agent.title)")
                 .disabled(busy != nil)
         } else {
             switch status.state {
@@ -89,7 +89,7 @@ struct AgentSkillSection: View {
                 }
             case .notInstalled:
                 Button("Install") { install(status.agent) }
-                    .accessibilityLabel("Install the Textley skill for \(status.agent.title)")
+                    .accessibilityLabel("Install the Text Editor skill for \(status.agent.title)")
                     .disabled(busy != nil || installer == nil)
             }
         }
@@ -139,10 +139,10 @@ struct AgentSkillSection: View {
         let folder = installer.accessFolder(agent)
         let exists = FileManager.default.fileExists(atPath: folder.path)
         let panel = NSOpenPanel()
-        panel.title = "Allow Textley to add its skill"
+        panel.title = "Allow Text Editor to add its skill"
         panel.message = exists
-            ? "Choose the \(folder.lastPathComponent) folder so Textley can add its skill for \(agent.title)."
-            : "Choose your home folder so Textley can create \(folder.lastPathComponent) and add its skill for \(agent.title)."
+            ? "Choose the \(folder.lastPathComponent) folder so Text Editor can add its skill for \(agent.title)."
+            : "Choose your home folder so Text Editor can create \(folder.lastPathComponent) and add its skill for \(agent.title)."
         panel.prompt = "Allow"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true

@@ -6,11 +6,11 @@ public enum TextFileError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .unsupportedEncoding:
-            return "This file isn’t supported plain text. Textley opens UTF-8 and UTF-16 with a byte-order mark."
+            return "This file isn’t supported plain text. Text Editor opens UTF-8 and UTF-16 with a byte-order mark."
         case .mixedLineEndings:
-            return "This file uses mixed or unsupported line endings. Textley left the original file untouched."
+            return "This file uses mixed or unsupported line endings. Text Editor left the original file untouched."
         case .diskChanged:
-            return "Another app changed or removed this file since Textley opened or saved it."
+            return "Another app changed or removed this file since Text Editor opened or saved it."
         case .openDestination:
             return "That file is already open in Textley. Choose another destination."
         }

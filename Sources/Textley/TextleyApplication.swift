@@ -333,7 +333,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         if settings == nil {
             let window = NSWindow(contentRect: NSRect(origin: .zero, size: SettingsView.contentSize),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.title = "Textley Settings"
+            window.title = "Text Editor Settings"
             window.isReleasedWhenClosed = false
             let view = SettingsView(preferences: preferences, mcp: mcp, initialPage: page, engagement: engagement) { [weak self] in
                 self?.showSupportWindow(dismissTitle: "Back to Settings")
@@ -359,7 +359,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         } else {
             let window = NSWindow(contentViewController: host)
             window.styleMask = [.titled, .closable]
-            window.title = "Support Textley"
+            window.title = "Support Text Editor"
             window.isReleasedWhenClosed = false
             window.center()
             support = NSWindowController(window: window)
@@ -532,19 +532,19 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         let servicesItem = NSMenuItem(title: "Services", action: nil, keyEquivalent: "")
         servicesItem.submenu = services
         var appItems: [NSMenuItem] = [
-            standard("About Textley", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "")
+            standard("About Text Editor", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), "")
         ]
         #if TEXTLEY_SPARKLE
         let updates = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
         updates.target = self
         appItems.append(updates)
         #endif
-        _ = add("Textley", appItems + [
+        _ = add("Text Editor", appItems + [
             .separator(), item("Settings…", #selector(showSettings), ","), .separator(), servicesItem, .separator(),
-            standard("Hide Textley", #selector(NSApplication.hide(_:)), "h"),
+            standard("Hide Text Editor", #selector(NSApplication.hide(_:)), "h"),
             standard("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", modifiers: [.command, .option]),
             standard("Show All", #selector(NSApplication.unhideAllApplications(_:)), ""),
-            .separator(), standard("Quit Textley", #selector(NSApplication.terminate(_:)), "q")
+            .separator(), standard("Quit Text Editor", #selector(NSApplication.terminate(_:)), "q")
         ])
         NSApp.servicesMenu = services
 
@@ -599,7 +599,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         ])
         NSApp.windowsMenu = windowMenu
         NSApp.helpMenu = add("Help", [
-            item("Support Textley…", #selector(showSupport)),
+            item("Support Text Editor…", #selector(showSupport)),
             .separator(),
             item("Get App Help", #selector(getAppHelp)),
             item("Send Feedback…", #selector(sendFeedback))

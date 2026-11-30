@@ -78,7 +78,7 @@ final class EditorDocument: NSObject, Identifiable, NSTextViewDelegate, @preconc
         isImage = true
         refreshImage()
         guard image != nil else {
-            throw CocoaError(.fileReadCorruptFile, userInfo: [NSLocalizedDescriptionKey: "Textley couldn’t open this image."])
+            throw CocoaError(.fileReadCorruptFile, userInfo: [NSLocalizedDescriptionKey: "Text Editor couldn’t open this image."])
         }
     }
 

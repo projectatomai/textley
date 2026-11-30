@@ -205,7 +205,7 @@ struct SettingsView: View {
         panel.canChooseDirectories = false
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let alert = NSAlert()
-        alert.messageText = "Restore Textley settings?"
+        alert.messageText = "Restore Text Editor settings?"
         alert.informativeText = "This will replace your current editor settings."
         alert.addButton(withTitle: "Restore")
         alert.addButton(withTitle: "Cancel")

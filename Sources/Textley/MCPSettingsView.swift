@@ -130,7 +130,7 @@ struct MCPSettingsView: View {
 
     private func confirmRotation() {
         let alert = NSAlert()
-        alert.messageText = "Rotate the Textley MCP token?"
+        alert.messageText = "Rotate the Text Editor MCP token?"
         alert.informativeText = "Existing connections will need to reconnect. Claude chat and direct HTTP clients need the new token."
         alert.addButton(withTitle: "Rotate Token")
         alert.addButton(withTitle: "Cancel")
