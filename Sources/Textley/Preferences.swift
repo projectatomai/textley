@@ -110,7 +110,7 @@ struct SettingsView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Color(nsColor: .windowBackgroundColor))
+            .background(TextleyTheme.canvas)
         }
         .frame(width: Self.contentSize.width, height: Self.contentSize.height)
         .tint(TextleyTheme.accent)

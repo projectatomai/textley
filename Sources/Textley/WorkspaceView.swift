@@ -31,6 +31,7 @@ struct WorkspaceView: View {
                 }
             }
         }
+        .background(TextleyTheme.canvas)
         .tint(TextleyTheme.accent)
         .onChange(of: workspace.selectedID, initial: true) { _, _ in
             controller.syncWindow()
@@ -66,7 +67,7 @@ struct WorkspaceView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(.bar)
+        .background(TextleyTheme.canvas)
     }
 
     private var sidebar: some View {
@@ -116,7 +117,7 @@ struct WorkspaceView: View {
         }
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
-        .background(.regularMaterial)
+        .background(TextleyTheme.canvas)
         .accessibilityLabel("Open files and folders")
     }
 
@@ -147,7 +148,7 @@ struct WorkspaceView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(.bar)
+                        .background(TextleyTheme.canvas)
                 }
                 Divider()
                 statusBar(document)
@@ -189,7 +190,7 @@ struct WorkspaceView: View {
         .font(.caption)
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
-        .background(.bar)
+        .background(TextleyTheme.canvas)
     }
 
     private func statusMenu<Content: View>(_ title: String, value: String, @ViewBuilder content: () -> Content) -> some View {
@@ -250,9 +251,8 @@ private struct TabRow: View {
         .padding(.vertical, 4)
         .background {
             if isSelected {
-                Color.clear.textleyGlassSurface(
-                    RoundedRectangle(cornerRadius: 8), tint: TextleyTheme.accent.opacity(0.18)
-                )
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(TextleyTheme.accent.opacity(0.14))
             }
         }
         .help(document.url?.path ?? document.title)
@@ -288,6 +288,7 @@ private struct FinderLabeledName: View {
     var body: some View {
         HStack(spacing: 6) {
             Label(name, systemImage: symbol)
+                .foregroundStyle(TextleyTheme.accent)
                 .lineLimit(1)
             if !colors.isEmpty {
                 Spacer(minLength: 3)
@@ -364,7 +365,7 @@ private struct FindBar: View {
         .textleyGlassButton()
         .buttonBorderShape(.capsule)
         .padding(8)
-        .background(.bar)
+        .background(TextleyTheme.canvas)
         .onAppear { focusedField = .find }
         .onChange(of: document.focusFind) { _, _ in focusedField = .find }
         .onChange(of: document.search) { _, _ in document.scheduleFindCount() }

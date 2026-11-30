@@ -141,7 +141,7 @@ final class EditorDocument: NSObject, Identifiable, NSTextViewDelegate, @preconc
         editor.isContinuousSpellCheckingEnabled = false
         editor.isAutomaticSpellingCorrectionEnabled = false
         editor.textColor = .textColor
-        editor.backgroundColor = .textBackgroundColor
+        editor.backgroundColor = .black
         editor.textContainerInset = NSSize(width: 10, height: 9)
         editor.minSize = NSSize(width: 0, height: 0)
         editor.maxSize = NSSize(width: 10_000_000, height: CGFloat.greatestFiniteMagnitude)

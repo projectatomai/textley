@@ -33,6 +33,7 @@ struct SupportView: View {
         }
         .padding(30)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(TextleyTheme.canvas)
         .tint(TextleyTheme.accent)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("textleySupportCard")

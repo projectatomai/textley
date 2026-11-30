@@ -107,7 +107,7 @@ public enum MarkdownPreview {
         <!doctype html><html lang="en"><head><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
         <style>
-        :root { color-scheme: light dark; }
+        :root { color-scheme: dark; background: #000; color: #fff; }
         body { font: 15px/1.6 -apple-system, sans-serif; margin: 24px auto; padding: 0 24px; max-width: 50rem; overflow-wrap: anywhere; }
         h1, h2, h3, h4, h5, h6 { line-height: 1.25; }
         p, blockquote, pre, table { margin-block: 0 1em; }
