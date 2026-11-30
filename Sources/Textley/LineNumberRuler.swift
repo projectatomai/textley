@@ -19,7 +19,7 @@ final class LineNumberRuler: NSRulerView {
     @objc private func didScroll() { needsDisplay = true }
 
     override func drawHashMarksAndLabels(in rect: NSRect) {
-        NSColor.black.setFill()
+        NSColor.windowBackgroundColor.setFill()
         bounds.intersection(rect).fill()
         guard let document, let layout = document.editor.layoutManager,
               let container = document.editor.textContainer, let scrollView else { return }

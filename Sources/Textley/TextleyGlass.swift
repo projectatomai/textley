@@ -2,8 +2,12 @@ import AppKit
 import SwiftUI
 
 enum TextleyTheme {
-    static let accent = Color.white
-    static let canvas = Color.black
+    static let accent = Color(nsColor: NSColor(name: nil) { appearance in
+        if appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua {
+            return NSColor(srgbRed: 198 / 255, green: 178 / 255, blue: 250 / 255, alpha: 1)
+        }
+        return NSColor(srgbRed: 101 / 255, green: 69 / 255, blue: 168 / 255, alpha: 1)
+    })
 }
 
 struct TextleyGlassGroup<Content: View>: View {
@@ -24,12 +28,12 @@ extension View {
     func textleyGlassButton(prominent: Bool = false) -> some View {
         if #available(macOS 26, *) {
             if prominent {
-                buttonStyle(.glassProminent).foregroundStyle(.black)
+                buttonStyle(.glassProminent)
             } else {
                 buttonStyle(.glass).tint(nil)
             }
         } else if prominent {
-            buttonStyle(.borderedProminent).foregroundStyle(.black)
+            buttonStyle(.borderedProminent)
         } else {
             buttonStyle(.bordered)
         }

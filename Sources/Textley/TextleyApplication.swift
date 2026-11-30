@@ -13,7 +13,6 @@ struct TextleyMain {
             dispatchMain()
         }
         let app = NSApplication.shared
-        app.appearance = NSAppearance(named: .darkAqua)
         let delegate = TextleyApplication()
         app.setActivationPolicy(.regular)
         app.delegate = delegate
