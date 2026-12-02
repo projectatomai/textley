@@ -227,7 +227,7 @@ final class ShowcaseTests: XCTestCase {
         settings.title = "Textley Settings"
         settings.appearance = window.appearance
         settings.contentViewController = NSHostingController(rootView:
-            SettingsView(preferences: app.preferences, mcp: service, initialPage: .integrations, engagement: app.engagement)
+            SettingsView(preferences: app.preferences, mcp: service, initialPage: .integrations)
         )
         settings.center()
         settings.orderFront(nil)

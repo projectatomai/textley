@@ -24,21 +24,15 @@ struct TextleyMain {
 final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     let preferences: Preferences
     let mcp: TextleyMCPService
-    let engagement: TextleyEngagement
     private let defaults: UserDefaults
     private var windows: [EditorWindow] = []
     private var settings: NSWindowController?
-    private(set) var support: NSWindowController?
     private let recentMenu = NSMenu(title: "Open Recent")
-    private var supportReminder: Task<Void, Never>?
-    private var activityMonitor: Any?
-    private var lastActivity = ContinuousClock.now
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         preferences = Preferences(defaults: defaults)
         mcp = TextleyMCPService(defaults: defaults)
-        engagement = defaults === UserDefaults.standard ? .shared : TextleyEngagement(defaults: defaults)
         super.init()
     }
 
@@ -61,9 +55,6 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         }
         NSApp.activate(ignoringOtherApps: true)
         Task { await mcp.attach(store: self) }
-        #if DEBUG
-        openProofSurface()
-        #endif
         #if TEXTLEY_SPARKLE
         TextleyUpdates.shared.start()
         #endif
@@ -335,9 +326,7 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             window.title = "Text Editor Settings"
             window.isReleasedWhenClosed = false
-            let view = SettingsView(preferences: preferences, mcp: mcp, initialPage: page, engagement: engagement) { [weak self] in
-                self?.showSupportWindow(dismissTitle: "Back to Settings")
-            }
+            let view = SettingsView(preferences: preferences, mcp: mcp, initialPage: page)
             window.contentViewController = NSHostingController(rootView: view)
             window.center()
             settings = NSWindowController(window: window)
@@ -345,124 +334,9 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
         settings?.showWindow(nil)
     }
 
-    @objc private func showSupport() { showSupportWindow(dismissTitle: "Back to Editor") }
-
-    /// The manual card opens in its own window, so it never covers unsaved work in an editor.
-    func showSupportWindow(dismissTitle: String) {
-        let content = SupportView(engagement: engagement, dismissTitle: dismissTitle) { [weak self] in
-            self?.support?.close()
-        }
-        let host = NSHostingController(rootView: content.frame(width: SupportView.size.width,
-                                                               height: SupportView.size.height))
-        if let window = support?.window {
-            window.contentViewController = host
-        } else {
-            let window = NSWindow(contentViewController: host)
-            window.styleMask = [.titled, .closable]
-            window.title = "Support Text Editor"
-            window.isReleasedWhenClosed = false
-            window.center()
-            support = NSWindowController(window: window)
-        }
-        support?.showWindow(nil)
-        support?.window?.makeKeyAndOrderFront(nil)
-    }
-
-    #if DEBUG
-    /// Debug builds only: `-TextleyProofOpen settings-support|support-card|reminder-card` opens a surface for screenshots.
-    private func openProofSurface() {
-        switch defaults.string(forKey: "TextleyProofOpen") {
-        case "settings-support": openSettings(page: .support)
-        case "support-card": showSupportWindow(dismissTitle: "Back to Settings")
-        case "reminder-card":
-            // Skips only the frontmost-and-idle wait, which a screenshot run cannot satisfy.
-            if let window = windows.first?.window, engagement.claimSupportReminder() { presentSupportSheet(on: window) }
-        default: break
-        }
-    }
-    #endif
-
-    // MARK: Support reminders
-
-    /// Grows a short editor window, within the screen, so the 600x780 card fits without scrolling.
-    private func makeRoomForSupportSheet(in window: NSWindow) {
-        let needed = SupportView.size.height + 60
-        guard window.frame.height < needed, let screen = window.screen?.visibleFrame else { return }
-        var frame = window.frame
-        let height = min(needed, screen.height)
-        frame.origin.y = max(screen.minY, frame.maxY - height)
-        frame.size.height = height
-        window.setFrame(frame, display: true, animate: true)
-    }
-
-    func documentSaved(in controller: EditorWindow) {
-        engagement.recordSuccessfulSave()
-        // No automatic support card (Brad 2026-11-27): it lives in Settings only.
-    }
-
-    func startSupportReminders() {
-        watchActivity()
-        scheduleSupportReminder()
-    }
-
-    private func watchActivity() {
-        let events: NSEvent.EventTypeMask = [.keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
-        activityMonitor = NSEvent.addLocalMonitorForEvents(matching: events) { [weak self] event in
-            MainActor.assumeIsolated { self?.lastActivity = .now }
-            return event
-        }
-    }
-
-    /// Waits until Textley has been idle for 11 seconds, is frontmost, and an editor window has
-    /// nothing in front of it, then claims and shows the support card once.
-    private func scheduleSupportReminder() {
-        guard engagement.hasPendingSupportReminder() else { return }
-        lastActivity = .now
-        supportReminder?.cancel()
-        supportReminder = Task { @MainActor [weak self] in
-            while !Task.isCancelled {
-                do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                guard let self, self.engagement.hasPendingSupportReminder() else { return }
-                guard ContinuousClock.now - self.lastActivity >= TextleyEngagement.idleDelay,
-                      let window = self.reminderWindow() else { continue }
-                guard self.engagement.claimSupportReminder() else { return }
-                self.presentSupportSheet(on: window)
-                return
-            }
-        }
-    }
-
-    private func reminderWindow() -> NSWindow? {
-        guard NSApp.isActive, NSApp.modalWindow == nil,
-              let window = NSApp.keyWindow, window.windowController is EditorWindow,
-              window.isVisible, !window.isMiniaturized, window.attachedSheet == nil else { return nil }
-        return window
-    }
-
-    func presentSupportSheet(on parent: NSWindow) {
-        makeRoomForSupportSheet(in: parent)
-        let height = min(SupportView.size.height, max(560, parent.frame.height - 40))
-        let sheet = NSWindow(contentRect: NSRect(x: 0, y: 0, width: SupportView.size.width, height: height),
-                             styleMask: [.titled], backing: .buffered, defer: false)
-        sheet.isReleasedWhenClosed = false
-        let content = SupportView(engagement: engagement, isAutomatic: true, dismissTitle: "Later") {
-            [weak parent, weak sheet] in
-            guard let parent, let sheet else { return }
-            parent.endSheet(sheet)
-        }
-        sheet.contentViewController = NSHostingController(rootView: content.frame(width: SupportView.size.width,
-                                                                                  height: height))
-        sheet.setContentSize(NSSize(width: SupportView.size.width, height: height))
-        parent.beginSheet(sheet)
-    }
-
     #if TEXTLEY_SPARKLE
     @objc private func checkForUpdates() { TextleyUpdates.shared.check() }
     #endif
-
-    @objc private func getAppHelp() { NSWorkspace.shared.open(SupportView.tickets) }
-
-    @objc private func sendFeedback() { NSWorkspace.shared.open(SupportView.feedback) }
 
     @objc private func toggleFinderColor(_ sender: NSMenuItem) {
         guard let url = activeWindow?.documents.active?.url,
@@ -598,12 +472,6 @@ final class TextleyApplication: NSObject, NSApplicationDelegate, NSMenuItemValid
             standard("Bring All to Front", #selector(NSApplication.arrangeInFront(_:)), "")
         ])
         NSApp.windowsMenu = windowMenu
-        NSApp.helpMenu = add("Help", [
-            item("Support Text Editor…", #selector(showSupport)),
-            .separator(),
-            item("Get App Help", #selector(getAppHelp)),
-            item("Send Feedback…", #selector(sendFeedback))
-        ])
         NSApp.mainMenu = root
     }
 }

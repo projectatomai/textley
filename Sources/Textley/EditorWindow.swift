@@ -158,7 +158,6 @@ final class EditorWindow: NSWindowController, NSWindowDelegate {
         }
         if let destination { application.noteRecent(destination) }
         syncWindow()
-        application.documentSaved(in: self)
         return true
     }
 

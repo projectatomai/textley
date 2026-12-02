@@ -62,7 +62,6 @@ struct SettingsView: View {
     enum Page: String, CaseIterable, Identifiable {
         case editor = "Editor"
         case integrations = "Integrations"
-        case support = "Support"
 
         var id: Self { self }
 
@@ -70,23 +69,17 @@ struct SettingsView: View {
             switch self {
             case .editor: "text.alignleft"
             case .integrations: "point.3.connected.trianglepath.dotted"
-            case .support: "heart"
             }
         }
     }
 
     @Bindable var preferences: Preferences
     let mcp: TextleyMCPService
-    let engagement: TextleyEngagement
-    let showSupport: () -> Void
     @State private var selection: Page
 
-    init(preferences: Preferences, mcp: TextleyMCPService, initialPage: Page = .editor,
-         engagement: TextleyEngagement, showSupport: @escaping () -> Void = {}) {
-        self.engagement = engagement
+    init(preferences: Preferences, mcp: TextleyMCPService, initialPage: Page = .editor) {
         self.preferences = preferences
         self.mcp = mcp
-        self.showSupport = showSupport
         _selection = State(initialValue: initialPage)
     }
 
@@ -106,7 +99,6 @@ struct SettingsView: View {
                 switch selection {
                 case .editor: editorSettings
                 case .integrations: MCPSettingsView(service: mcp)
-                case .support: SupportSettingsView(engagement: engagement, showSupport: showSupport)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
